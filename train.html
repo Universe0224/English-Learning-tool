@@ -8159,5 +8159,17 @@ window.CET6_REAL_PAPERS = [];
   setInterval(ensure, 900);
 })();
 </script>
+
+<script id="esc-guide">
+(function(){
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    try{
+      if(window.parent && window.parent !== window){ e.preventDefault(); parent.postMessage('guide-home','*'); return; }
+    }catch(err){}
+    location.href = 'index.html';
+  });
+})();
+</script>
 </body>
 </html>

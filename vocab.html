@@ -3378,5 +3378,17 @@ document.addEventListener('change',function(e){
   </div>
   <p style="margin:0;color:var(--mut);font-size:11px">单词库共 6,308 词 · 4,911 词族</p>
 </footer>
+
+<script id="esc-guide">
+(function(){
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    try{
+      if(window.parent && window.parent !== window){ e.preventDefault(); parent.postMessage('guide-home','*'); return; }
+    }catch(err){}
+    location.href = 'index.html';
+  });
+})();
+</script>
 </body>
 </html>
