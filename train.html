@@ -8164,6 +8164,7 @@ window.CET6_REAL_PAPERS = [];
 (function(){
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
+    if(document.body.classList.contains('exam-mode')) return;
     if(document.body.classList.contains('modal-open')) return;
     var _m = document.querySelector('.modal-layer, .modal, [role="dialog"]');
     if(_m && _m.offsetParent !== null) return;
