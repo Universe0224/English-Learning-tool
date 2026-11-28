@@ -436,7 +436,7 @@ html[data-theme="dark"] .pill.l3{background:rgba(245,158,11,.20);color:#fbbf24}
         <p class="mu" id="chatHint" style="margin:8px 0 0;font-size:12px;display:none">还没有配置接口或密钥，先去引导页的「AI 接口设置」填好。</p>
       </div>
       <div class="card">
-        <div id="chatLog" style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px"></div>
+        <div id="chatLog" style="height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)"></div>
         <div style="display:flex;gap:8px">
           <input id="chatInput" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in English, Enter to send…" style="flex:1;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)">
           <button class="btn" id="chatSend" style="height:40px;padding:0 18px">发送</button>
