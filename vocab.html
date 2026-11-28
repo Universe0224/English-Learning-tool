@@ -3384,7 +3384,8 @@ document.addEventListener('change',function(e){
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     if(document.body.classList.contains('modal-open')) return;
-    if(document.querySelector('.modal-layer, .modal, [role="dialog"]')) return;
+    var _m = document.querySelector('.modal-layer, .modal, [role="dialog"]');
+    if(_m && _m.offsetParent !== null) return;
     try{
       if(window.parent && window.parent !== window){ e.preventDefault(); parent.postMessage('guide-home','*'); return; }
     }catch(err){}
