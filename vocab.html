@@ -3383,6 +3383,8 @@ document.addEventListener('change',function(e){
 (function(){
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
+    if(document.body.classList.contains('modal-open')) return;
+    if(document.querySelector('.modal-layer, .modal, [role="dialog"]')) return;
     try{
       if(window.parent && window.parent !== window){ e.preventDefault(); parent.postMessage('guide-home','*'); return; }
     }catch(err){}
