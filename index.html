@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英文学习工具</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#ffffff; --fg:#1f2333; --mut:#6b7280; --line:#e6e8ef;
+  --pri:#4f46e5; --pri-soft:#eef0ff; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f1117; --card:#181b24; --fg:#e8eaf2; --mut:#98a0b3; --line:#272b38;
+  --pri:#7c83ff; --pri-soft:#1e2140; --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+header{border-bottom:1px solid var(--line)}
+.hd{max-width:none;margin:0;padding:0 clamp(18px,4vw,44px);min-height:72px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.brand .dot{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#a855f7);
+  display:grid;place-items:center}
+.brand .dot em{font-style:normal;background:#fff;border-radius:50%;width:20px;height:20px;
+  font-size:15px;display:flex;align-items:center;justify-content:center}
+.guide{max-width:min(1240px,100%);margin:0 auto;padding:clamp(36px,9vh,96px) 16px 72px}
+.guide h1{margin:0;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em}
+.guide .sub{margin:6px 0 30px;color:var(--mut)}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){ .dirs{grid-template-columns:1fr} .guide h1{font-size:25px} }
+.dir{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:left;padding:26px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  transition:transform .16s ease,border-color .16s ease}
+.dir:hover{transform:translateY(-2px);border-color:var(--pri)}
+.dir:active{transform:translateY(0)}
+.dir .ico{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#4f46e5,#a855f7);
+  display:grid;place-items:center}
+.dir .ico em{font-style:normal;background:#fff;border-radius:50%;width:52px;height:52px;
+  font-size:38px;line-height:1;display:flex;align-items:center;justify-content:center}
+.dir b{font-size:21px}
+.dir span{color:var(--mut)}
+.dir .go{margin-top:auto;padding-top:8px;color:var(--pri);font-weight:700}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+body.in-app .guide,body.in-app header{display:none}
+body.in-app #frame{display:block}
+.api-entry{position:fixed;right:clamp(18px,4vw,44px);bottom:20px;z-index:20;display:inline-flex;align-items:center;
+  gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  color:var(--mut);font-size:12px;font-weight:600;text-decoration:none;
+  box-shadow:var(--shadow);transition:color .15s,border-color .15s,transform .15s}
+.api-entry:hover{color:var(--pri);border-color:var(--pri);transform:translateY(-1px)}
+body.in-app .api-entry{display:none}
+@media(max-width:640px){ .api-entry{position:static;margin:22px 16px 0;display:inline-flex} }</style>
+<style id="train-skin">
+body{
+  background-image:
+    radial-gradient(1100px 640px at 86% -12%, rgba(79,70,229,.08), transparent 58%),
+    radial-gradient(800px 500px at -8% 8%, rgba(168,85,247,.05), transparent 60%),
+    linear-gradient(to right, rgba(31,35,51,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31,35,51,.04) 1px, transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px;
+  background-position:0 0,0 0,-1px -1px,-1px -1px;
+  font-family:"Aptos","Segoe UI Variable Text","Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(1100px 640px at 86% -12%, rgba(124,131,255,.08), transparent 58%),
+    radial-gradient(800px 500px at -8% 8%, rgba(167,139,250,.05), transparent 60%),
+    linear-gradient(to right, rgba(232,234,242,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232,234,242,.035) 1px, transparent 1px);
+}
+body.in-app #frame{display:block;animation:tnFrameIn .22s ease both}
+@keyframes tnFrameIn{from{opacity:0}to{opacity:1}}
+:root{--headbg:rgba(245,246,250,.86)}
+html[data-theme="dark"]{--headbg:rgba(15,17,23,.84)}
+header{position:sticky;top:0;z-index:30;background:var(--headbg);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}.api-entry{position:fixed;right:clamp(18px,4vw,44px);bottom:20px;z-index:20;display:inline-flex;align-items:center;
+  gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  color:var(--mut);font-size:12px;font-weight:600;text-decoration:none;
+  box-shadow:var(--shadow);transition:color .15s,border-color .15s,transform .15s}
+.api-entry:hover{color:var(--pri);border-color:var(--pri);transform:translateY(-1px)}
+body.in-app .api-entry{display:none}
+@media(max-width:640px){ .api-entry{position:static;margin:22px 16px 0;display:inline-flex} }</style>
+<style id="amber-skin">
+:root{--bg:#f6f2ea;--card:#fffdf8;--fg:#181512;--mut:#6f675c;--line:#e7dfd2;--pri:#b45309;--pri-soft:#fbeedb;--zh:#4b4438}
+html[data-theme="dark"]{--bg:#141210;--card:#1c1916;--fg:#f3ede2;--mut:#a89d8c;--line:#2c2722;--pri:#fbbf24;--pri-soft:#2c2113;--zh:#c9bfae}
+body{background-color:var(--bg)}
+.brand .dot,.dir .ico,.brand-mark{background:linear-gradient(135deg,#26201a,#b45309)!important}
+.guide h1,.hero h1{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.02em}
+</style>
+<style id="bg-sync">
+body{background-color:var(--bg)!important;background-image:
+  radial-gradient(1100px 640px at 86% -12%, rgba(180,83,9,.07), transparent 58%),
+  radial-gradient(800px 500px at -8% 8%, rgba(120,90,50,.05), transparent 60%),
+  linear-gradient(to right, rgba(23,21,18,.045) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(23,21,18,.045) 1px, transparent 1px)!important;
+  background-size:auto,auto,48px 48px,48px 48px;background-position:0 0,0 0,-1px -1px,-1px -1px}
+html[data-theme="dark"] body{background-image:
+  radial-gradient(1100px 640px at 86% -12%, rgba(251,191,36,.06), transparent 58%),
+  radial-gradient(800px 500px at -8% 8%, rgba(251,191,36,.04), transparent 60%),
+  linear-gradient(to right, rgba(232,226,214,.04) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(232,226,214,.04) 1px, transparent 1px)!important}
+</style>
+<style id="hdr-fix">
+:root{--headbg:rgba(246,242,234,.86)}
+html[data-theme="dark"]{--headbg:rgba(20,18,16,.84)}
+header{background:var(--headbg)!important}
+.topbar .btn.ghost,#guideBack{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important}
+</style>
+<style id="brand-flat">
+.brand-mark em,.brand .dot em{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+.dir .ico em{background:transparent!important;border-radius:0!important;box-shadow:none!important;width:auto;height:auto;font-size:46px;line-height:1}
+.brand .dot{width:32px;height:32px;border-radius:11px}
+.brand-mark{width:38px;height:38px;border-radius:12px}
+</style>
+<style>#themeButtonX{margin-left:auto;order:99}</style>
+<style>html[data-theme="dark"] body{color:var(--fg)}html[data-theme="dark"] .card,html[data-theme="dark"] .dir,html[data-theme="dark"] .mbox{background:var(--card)!important;color:var(--fg)!important}</style>
+<script id="theme-early">try{(function(){var K="cet6_theme_shared";localStorage.removeItem("cet6_quiz_theme");["cet6_ebbinghaus_v1"].forEach(function(k){try{var o=JSON.parse(localStorage.getItem(k)||"null");if(!o)return;var ch=false;if(o.theme){delete o.theme;ch=true}if(o.cfg&&o.cfg.theme){delete o.cfg.theme;ch=true}if(ch)localStorage.setItem(k,JSON.stringify(o))}catch(e){}});var si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==="cet6_quiz_theme")return;return si.call(this,k,v)};var t=localStorage.getItem(K);if(t)document.documentElement.dataset.theme=t;})()}catch(e){}</script>
+<style id="brand-unify">
+.brand{display:flex;align-items:center;gap:10px}
+.brand .dot,.brand .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#26201a,#b45309);display:grid;place-items:center;font-size:22px;line-height:1;color:#fff;border:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:17px;font-weight:800}
+.brand-text span{font-size:9px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+</style>
+<style id="brand-size">.brand .dot{width:40px!important;height:40px!important;border-radius:12px!important;font-size:22px!important}.brand .dot em{font-size:22px!important;line-height:1}</style>
+</head>
+<style>#frame{transition:opacity .16s ease}</style>
+<style id="brand-unify">
+.brand{display:flex;align-items:center;gap:10px}
+.brand .dot,.brand .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#26201a,#b45309);display:grid;place-items:center;font-size:22px;line-height:1;color:#fff;border:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:17px;font-weight:800}
+.brand-text span{font-size:9px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+</style>
+<style id="brand-size">.brand .dot{width:40px!important;height:40px!important;border-radius:12px!important;font-size:22px!important}.brand .dot em{font-size:22px!important;line-height:1}</style>
+</head>
+<body>
+<header>
+  <div class="hd"><div class="brand"><span class="dot"><em>🤗</em></span><span class="brand-text"><b>英文学习工具</b><span>ENGLISH LEARNING KIT</span></span></div><button id="themeButtonX" type="button" title="切换暗色/亮色" aria-label="切换暗色/亮色" style="margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0" onclick="var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cet6_theme_shared',t)}catch(e){}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M20.4 14.1A8.5 8.5 0 0 1 9.9 3.6 8.5 8.5 0 1 0 20.4 14.1Z"/></svg></button></div>
+</header>
+
+<main class="guide">
+  <h1>今天想练什么？</h1>
+  <p class="sub">选一个方向进入，随时可以回到这里。</p>
+  <div class="dirs">
+    <button class="dir" type="button" data-app="vocab">
+      <span class="ico"><em>😎</em></span>
+      <b>背单词</b>
+      <span>从初中到六级，想背便随时进入</span>
+      <span class="go">进入背单词 →</span>
+    </button>
+    <button class="dir" type="button" data-app="train">
+      <span class="ico"><em>🤔</em></span>
+      <b>考试训练场</b>
+      <span>卷子应有尽有，限时作答评测成果</span>
+      <span class="go">进入考试训练场 →</span>
+    </button>
+    <button class="dir" type="button" data-app="api">
+      <span class="ico"><em>🤖</em></span>
+      <b>AI 设置</b>
+      <span>配置接口与模型，训练场批改与对话共用</span>
+      <span class="go">进入 AI 设置 →</span>
+    </button>
+  </div>
+</main>
+
+<iframe id="frame" title="应用"></iframe>
+
+>
+<script>
+const MODE='site';
+
+const KEY='cet6_ebbinghaus_v1';
+(function(){
+  let t='light';
+  try{ t=localStorage.getItem('cet6_theme_shared')
+        ||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }catch(e){}
+  document.documentElement.dataset.theme=t;
+})();
+const frame=document.getElementById('frame');
+function openApp(k){
+  if(frame.dataset.app!==k || !frame.getAttribute('src')){
+    frame.dataset.app=k;
+    frame.removeAttribute('srcdoc');
+    frame.src=k+'.html';
+  }
+  document.body.classList.add('in-app');
+}
+function goGuide(){
+  document.body.classList.remove('in-app');
+  try{ const t=localStorage.getItem('cet6_theme_shared')||frame.contentDocument.documentElement.dataset.theme; if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){}
+}
+window.addEventListener('message',function(e){
+  if(e.data==='guide-home') goGuide();
+  if(e.data==='open-api') openApp('api');
+});
+document.querySelectorAll('[data-app]').forEach(function(b){ b.onclick=function(){ openApp(b.dataset.app); }; });
+var apiEntry=document.getElementById('apiEntry');
+if(apiEntry) apiEntry.onclick=function(){ openApp('api'); };
+</script>
+<script id="frame-fade">
+(function(){
+  var orig=window.openApp; if(!orig) return;
+  window.openApp=function(k){
+    var f=document.getElementById('frame');
+    var cover=document.getElementById('switch-cover');
+    if(!cover){
+      cover=document.createElement('div');
+      cover.id='switch-cover';
+      cover.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--bg);pointer-events:none;opacity:1;display:block;transition:opacity .18s ease';
+      document.body.appendChild(cover);
+    }
+    cover.style.display='block'; cover.style.opacity='1';
+    var done=false;
+    function finish(){ if(done) return; done=true; cover.style.opacity='0'; setTimeout(function(){ cover.style.display='none'; },200); }
+    if(f){ f.addEventListener('load',function(){ setTimeout(finish,180); },{once:true}); }
+    setTimeout(finish,1200);
+    return orig(k);
+  };
+})();
+</script>
+</body>
+</html>
