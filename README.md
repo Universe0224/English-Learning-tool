@@ -12,7 +12,7 @@
 
 ## 部署
 
-1. 将本目录作为静态站点发布（GitHub Pages / Cloudflare Pages / 任意静态托管均可）
+1. 将本目录作为静态站点发布
 2. 若需要 AI 能力，在支持边缘函数的平台部署 `functions/ai.js`，并配置环境变量 `DEEPSEEK_API_KEY`
 3. 若只做纯静态托管，AI 相关按钮会提示未配置，其余功能不受影响
 
