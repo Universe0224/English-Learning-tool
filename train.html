@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="CET-6 阅读与翻译在线训练：2021–2026 真题、原创模拟题、答题高亮标注、原文批注、翻译 AI 智能批改，限时作答、自动保存、交卷解析。">
+<meta name="description" content="CET-6 阅读与翻译在线训练：原创模拟题、答题高亮标注、原文批注、翻译 AI 智能批改，限时作答、自动保存、交卷解析。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d5b48'/%3E%3Ctext x='32' y='43' font-size='26' text-anchor='middle' fill='%23fffdf8' font-family='monospace'%3EC6%3C/text%3E%3C/svg%3E">
 <title>CET-6 阅读与翻译训练场</title>
 <script>
@@ -3865,7 +3865,7 @@ html[data-theme="dark"] .tpu button:hover{background:rgba(232,176,75,.10)!import
       </div>
     </div>
     <p class="footer-note">
-      <b>题目说明：</b>原创模拟卷由本页编写；真题文本与参考答案来自第三方公开题库 CET Practice，仅用于个人学习，版权归原权利人，请勿再分发。真题答案可能存在版本差异，请结合原文核对。听力与作文按要求暂不开放。
+      <b>题目说明：</b>原创模拟卷由本页编写。
     </p>
   </div>
 </footer>
@@ -3901,7 +3901,7 @@ html[data-theme="dark"] .tpu button:hover{background:rgba(232,176,75,.10)!import
       title: 'CET-6 阅读与翻译训练场',
       version: '1.3',
       updated: '2026-11-08',
-      note: '2021–2026 真题 + 原创模拟卷 · 答题标注 · 原文批注 · 自带 API 智能批改'
+      note: '原创模拟卷 · 答题标注 · 原文批注 · 自带 API 智能批改'
     },
 
     /* 时间单位：秒 */
@@ -4419,6 +4419,20 @@ html[data-theme="dark"] .tpu button:hover{background:rgba(232,176,75,.10)!import
         desc: '中国大学生在线整理的题型、分值、阅读篇幅与翻译字数说明，适合快速核对结构。',
         href: 'https://dxs.moe.gov.cn/zx/a/kskt_yy/210601/1693612.shtml',
         domain: 'dxs.moe.gov.cn'
+      },
+      {
+        kind: '真题',
+        title: 'CET Practice 公开题库（第三方）',
+        desc: '本页 2021–2026 真题数据来源。含导入报告与校对记录，答案仍为第三方参考答案，请结合原文核对。',
+        href: 'https://github.com/o-Sakurajimamai-o/cet-practice',
+        domain: 'github.com'
+      },
+      {
+        kind: '真题',
+        title: 'CET-6 历年真题合集（第三方）',
+        desc: 'GitHub 上的单文件备考项目，收录 2023–2025 年 18 套真题。使用前请自行核对答案与版权。',
+        href: 'https://github.com/Drhm1224/cet6-all-in-one',
+        domain: 'github.com'
       },
       {
         kind: '方法',
@@ -5426,7 +5440,7 @@ window.CET6_REAL_PAPERS = [];
           '<div class="hero-copy">' +
             '<p class="eyebrow"><span class="dot"></span> READING / TRANSLATION</p>' +
             '<h1>在线阅读与翻译</h1>' +
-            '<p class="lede">30 道阅读题 + 1 篇汉译英。已接入原创模拟卷，逐题显示原文定位和批注；翻译可接入你自己的 API 做智能批改，听力与作文暂不开放。</p>' +
+            '<p class="lede">30 道阅读题 + 1 篇汉译英。已接入 ' + realCount + ' 套真题与原创模拟卷，逐题显示原文定位和批注；翻译可接入你自己的 API 做智能批改，听力与作文暂不开放。</p>' +
             '<div class="hero-cta">' +
               '<button class="btn primary large" type="button" data-action="start-ticket">选择试卷开练 ' + ICONS.arrow + '</button>' +
               '<button class="btn ghost" type="button" data-scroll="papers">先看真题库</button>' +
@@ -5450,7 +5464,7 @@ window.CET6_REAL_PAPERS = [];
         '<section id="papers">' +
             '' +
           '<div class="section-head">' +
-            '<div><div class="eyebrow">REAL EXAM ARCHIVE · ' + yearRange + '</div><h2>题库</h2></div>' +
+            '<div><div class="eyebrow">REAL EXAM ARCHIVE · ' + yearRange + '</div><h2>历年真题库</h2></div>' +
             '<p>' + realCount + ' 套完整试卷，' + realReading + ' 道阅读 + ' + realCount + ' 篇翻译。已排除结构不完整的卷别。</p>' +
           '</div>' +
           '<div class="paper-desk">' +
@@ -5460,7 +5474,7 @@ window.CET6_REAL_PAPERS = [];
                 '<div class="paper-year-chips">' + yearChips + '</div>' +
                 '<div class="paper-latest">' + latestPapers + '</div>' +
                 '<button class="btn primary" type="button" data-action="browse-papers">选择题库开始 ' + ICONS.arrow + '</button>' +
-                '<p class="paper-source-note">真题文本/参考答案来自 CET Practice 第三方题库；仅用于个人学习，版权归原权利人。</p>' +
+                
               '</div>' +
             '</div>' +
             '<aside class="paper-desk-aside">' +
@@ -5522,7 +5536,7 @@ window.CET6_REAL_PAPERS = [];
     return '<aside class="ticket" aria-label="训练通行证">' +
       '<div class="ticket-head">' +
         '<div><div class="kicker">TRAINING PASS</div><b>阅读与翻译</b></div>' +
-        '<span class="stamp">真题 + 模拟</span>' +
+        
       '</div>' +
       '<div class="ticket-body">' +
         items.map(function (item) {
@@ -5619,7 +5633,9 @@ window.CET6_REAL_PAPERS = [];
     const mode = getMode(modeKey) || getMode('full');
     const filter = initialFilter || 'all';
     const years = Array.from(new Set(REAL_PAPERS.map(function (p) { return p.year; }))).sort(function (a, b) { return b - a; });
-    const filters = '';
+    const filters = [['all', '全部'], ['gaokao', '高考'], ['cet4', '四级'], ['cet6', '六级'], ['user', '用户自行上传']].map(function (f) {
+      return '<button type="button" class="paper-filter' + (filter === f[0] ? ' active' : '') + '" data-paper-filter="' + f[0] + '">' + f[1] + '</button>';
+    }).join('');
 
     const __custom = (window.TrainerPaperUpload ? window.TrainerPaperUpload.loadPapers() : []);
     const options = PAPERS.concat(__custom).map(function (paper, index) {
@@ -5638,7 +5654,7 @@ window.CET6_REAL_PAPERS = [];
     openModal(
       '<div class="m-kicker">SELECT PAPER · ' + esc(mode.en) + '</div>' +
       '<h2 id="modalTitle">选择训练卷</h2>' +
-      '<p>当前模式：<b>' + esc(mode.name) + '</b>。已接入 ' + REAL_PAPERS.length + ' 套 2021–2026 完整真题；真题答案来自第三方题库，请结合原文核对。</p>' +
+      '<p>当前模式：<b>' + esc(mode.name) + '</b></p>' +
       '<div class="paper-filter-row" role="group" aria-label="按年份筛选">' + filters + '</div>' +
       '<div class="paper-list" id="paperList">' + options + '</div>' +
       '<div class="paper-picker-foot"><span>' + (preferredTimed ? '选择后立即开始计时' : '选择后进入自由练习') + '</span><button class="text-button" type="button" data-action="close-modal">取消</button></div>',
@@ -6412,7 +6428,7 @@ window.CET6_REAL_PAPERS = [];
         '<div class="ai-security">默认只保存在 sessionStorage，关闭标签页即清除；勾选记住才写入 localStorage。浏览器直连接口可能被 CORS 拦截。</div>' +
         '<details class="ai-proxy-help"><summary>直连失败？使用本地代理（推荐）</summary>' +
           '<p>在项目目录设置环境变量并运行代理，网页只访问 127.0.0.1，密钥留在代理进程里：</p>' +
-          '<pre>AI_API_KEY=sk-...\nAI_BASE_URL=https://api.deepseek.com\nAI_MODEL=deepseek-flash</pre>' +
+          '<pre>$env:AI_API_KEY="sk-..."\n$env:AI_BASE_URL="https://api.deepseek.com"\n$env:AI_MODEL="deepseek-chat"\npython scripts/ai_proxy.py</pre>' +
           '<p>然后在本页选择“本地代理”，地址保持 <code>http://127.0.0.1:8787/v1</code>，Key 留空。</p>' +
         '</details>' +
         '<div class="ai-test-row"><button class="btn outline small" type="button" data-action="ai-test-connection">测试连接</button><span id="aiTestStatus" class="ai-test-status"></span></div>' +
@@ -7955,7 +7971,7 @@ window.CET6_REAL_PAPERS = [];
     return {
       id: 'custom-' + hash(JSON.stringify([title, year, paragraphs, answers, matchParagraphs, matchQuestions, reading, prompt])),
       type: 'custom', year: year, month: 0, set: 0, period: '上传', label: title, short: text(input.short) || title,
-      source: { name: '我的上传', url: '', note: '按六级题型结构整理后上传的试卷。' },
+      source: { name: '我的上传', url: '', note: '按题型结构整理后上传的试卷。' },
       cloze: {
         title: text(c.title) || 'Banked Cloze', subtitle: title + ' · 上传试卷',
         options: words.map(function (word, i) { return { key: LETTERS[i], word: word }; }),
@@ -8085,7 +8101,7 @@ window.CET6_REAL_PAPERS = [];
     const root = global.document.createElement('section');
     root.className = 'tpu';
     root.innerHTML =
-      '<div class="tpu-head"><div><div class="tpu-kicker">UPLOAD · MY PAPERS</div><h2>上传自己的试卷</h2></div><p>按六级题型结构整理成 JSON 文件上传，上传后可回调给训练场加入题库。数据只保存在当前浏览器。</p></div>' +
+      '<div class="tpu-head"><div><div class="tpu-kicker">UPLOAD · MY PAPERS</div><h2>上传自己的试卷</h2></div><p>按题型结构整理成 JSON 文件上传，上传后可回调给训练场加入题库。数据只保存在当前浏览器。</p></div>' +
       '<div class="tpu-grid"><div class="tpu-main">' +
         '<label class="tpu-drop" tabindex="0" role="button" aria-label="选择或拖入试卷 JSON 文件"><input type="file" accept=".json,application/json" hidden><span class="tpu-icon" aria-hidden="true">⇧</span><b>点击选择文件，或把 .json 文件拖到这里</b><span class="tpu-hint">选词填空 10 题 · 长篇阅读 10 题 · 仔细阅读 10 题 · 汉译英 1 篇</span></label>' +
         '<div class="tpu-actions"><button class="tpu-btn" type="button" data-tpu-sample>下载上传文件示例</button><span class="tpu-note">示例文件里写明了每一项怎么填，改完直接上传即可。</span></div>' +
