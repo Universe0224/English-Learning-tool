@@ -6,9 +6,9 @@
 
 - `index.html` 引导页
 - `vocab.html` 背单词（6,308 词 / 4,911 词族 / 四级别）
-- `train.html` 考试训练场（33 套真题、计时作答、原文批注、AI 批改、上传试卷）
+- `train.html` 考试训练场（计时作答、原文批注、AI 批改、上传试卷）
 - `api.html` AI 设置
-- `functions/ai.js` 边缘函数：代理 DeepSeek，密钥只从环境变量读取
+- `functions/ai.js` 边缘函数：代理 DeepSeek，也可以让ai帮你搞成别的代理商，密钥只从环境变量读取
 
 ## 部署
 
@@ -25,10 +25,3 @@
 
 Code is released under the MIT License (see `LICENSE`).
 
-## Content notice
-
-Question texts, reference answers and vocabulary data are compiled from third-party
-public resources (e.g. the CET Practice open question bank). Copyright remains with
-the original authors; they are provided for personal study and research only and must
-not be used commercially. The MIT License covers code only and does not re-license
-this content.
